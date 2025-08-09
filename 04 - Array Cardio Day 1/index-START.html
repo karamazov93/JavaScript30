@@ -74,16 +74,28 @@ const oldest= inventors.sort(function(a,b){
   const nextGuy= b.passed - b.year
   return lastGuy > nextGuy ? -1 : 1  
 })
-console.log(oldest);
+console.table(oldest);
 console.log("working with arrays!!");
 
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
-
-
+/* let category= document.querySelector(".mw-category")
+ const links= Array.from(category.querySelectorAll('a'))
+const de= links
+          .map(link=> link.textContent)
+          .filter(streetName=> streetName.includes("de"))   */
     // 7. sort Exercise
     // Sort the people alphabetically by last name
+
+let peopleLastName= people.sort(function(lastOne, NextOne){
+ const [alast, afirst]= lastOne.split(', ')
+ const [blast, bfirst]= NextOne.split(', ')
+ 
+  return alast > blast ? -1 : 1  
+
+})
+console.table(peopleLastName);
 
     // 8. Reduce Exercise
     // Sum up the instances of each of these
